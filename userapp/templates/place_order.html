@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | Vesture{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">Your Cart</h1>
+
+{% if cart_items %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--card-shadow);">
+        <h2 class="mb-4">Cart Items ({{ cart_items.count }})</h2>
+        {% for item in cart_items %}
+        <div
+            style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0;">
+            <div
+                style="width: 100px; height: 100px; background: #f1f5f9; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <i class="fas fa-shopping-bag" style="font-size: 2rem; color: #cbd5e1;"></i>
+                {% endif %}
+            </div>
+            <div style="flex: 1;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">{{ item.product.name }}</h3>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <form action="{% url 'update_cart' item.id %}" method="POST"
+                        style="display: flex; align-items: center; gap: 0.5rem;">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1"
+                            style="width: 60px; padding: 0.25rem; border: 1px solid #e2e8f0; border-radius: 4px;">
+                        <button type="submit" class="btn-primary"
+                            style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Update</button>
+                    </form>
+                    <a href="{% url 'remove_from_cart' item.id %}"
+                        style="color: #ef4444; font-size: 0.9rem; text-decoration: none;"><i class="fas fa-trash"></i>
+                        Remove</a>
+                </div>
+            </div>
+            ₹{{ item.total_price }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="height: fit-content;">
+        <div
+            style="background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--card-shadow); margin-bottom: 2rem;">
+            <h2 class="mb-4">Order Summary</h2>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Subtotal</span>
+                <span>₹{{ total }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e2e8f0;">
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-weight: 700; font-size: 1.2rem;">
+                <span>Total</span>
+                <span>₹{{ total }}</span>
+            </div>
+        </div>
+
+        <div class="form-container" style="margin: 0; max-width: 100%;">
+            <h2 class="mb-4">Shipping Details</h2>
+            <form action="#" method="POST"> <!-- Placeholder action for now -->
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="full_name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control" name="address" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Zip Code</label>
+                        <input type="text" class="form-control" name="zip_code" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center" style="padding: 4rem 1rem;">
+    <div style="font-size: 4rem; color: #cbd5e1; margin-bottom: 1.5rem;"><i class="fas fa-shopping-cart"></i></div>
+    <h2 class="mb-4">Your cart is empty</h2>
+    <p class="mb-4" style="color: var(--secondary);">Looks like you haven't added anything to your cart yet.</p>
+    <a href="{% url 'see_products' %}" class="btn-primary">Continue Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

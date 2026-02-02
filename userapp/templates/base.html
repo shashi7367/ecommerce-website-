@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shop{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">VEST<span>URE</span></a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'collections' %}">Collections</a></li>
+                <li><a href="{% url 'see_products' %}">Products</a></li>
+                <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="icon-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                {% else %}
+                <a href="{% url 'login' %}" class="icon-btn" title="Login"><i class="fas fa-user"></i></a>
+                {% endif %}
+                <a href="{% url 'my_orders' %}" class="icon-btn" title="My Orders"><i
+                        class="fas fa-shopping-bag"></i></a>
+                <a href="{% url 'cart_view' %}" class="btn-primary">Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="animate-fade-in">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>About Vesture</h3>
+                <p style="color: #94a3b8; line-height: 1.6;">Premium quality products curated for your lifestyle.
+                    Experience shopping like never before.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'collections' %}">Collections</a></li>
+                    <li><a href="{% url 'see_products' %}">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                    <li><a href="#">Returns & Exchange</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Vesture. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>

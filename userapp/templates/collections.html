@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Collections | Vesture{% endblock %}
+
+{% block content %}
+{% if not category %}
+<h1 class="text-center mb-4">Our Collections</h1>
+<div class="card-grid">
+    <div class="card">
+        <img src="{% static 'images/summer_collection.jpg' %}" class="card-img" alt="Summer Collection">
+        <div class="card-body">
+            <h3 class="card-title">Summer Collection</h3>
+            <p class="card-text">Light and breezy styles for the season.</p>
+            <a href="{% url 'collections' %}?category=summer" class="btn-primary btn-block">View Collection</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/footwear.jpg' %}" class="card-img" alt="Footwear Collection">
+        <div class="card-body">
+            <h3 class="card-title">Footwear</h3>
+            <p class="card-text">Step out in style with our premium range.</p>
+            <a href="{% url 'collections' %}?category=footwear" class="btn-primary btn-block">View Collection</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/accessories.jpg' %}" class="card-img" alt="Accessories Collection">
+        <div class="card-body">
+            <h3 class="card-title">Accessories</h3>
+            <p class="card-text">Complete your look with the perfect addons.</p>
+            <a href="{% url 'collections' %}?category=accessories" class="btn-primary btn-block">View Collection</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if category == 'summer' %}
+<h2 class="text-center mb-4">Summer Collection</h2>
+<div class="card-grid">
+    <div class="card">
+        <img src="{% static 'images/shirt.jpg' %}" class="card-img" alt="Shirts">
+        <div class="card-body">
+            <h3 class="card-title">Shirts</h3>
+            <p class="card-text">Classic and trendy shirts for every occasion.</p>
+            <a href="{% url 'see_products' %}?q=Shirt" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/jeans.jpg' %}" class="card-img" alt="Jeans">
+        <div class="card-body">
+            <h3 class="card-title">Jeans</h3>
+            <p class="card-text">Denim that fits perfectly and lasts long.</p>
+            <a href="{% url 'see_products' %}?q=Jeans" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/shorts.jpg' %}" class="card-img" alt="Shorts">
+        <div class="card-body">
+            <h3 class="card-title"> Mens Shorts</h3>
+            <p class="card-text">Stay cool and comfortable this season.</p>
+            <a href="{% url 'see_products' %}?q=Shorts" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/summer_shirt.jpg' %}" class="card-img" alt="Summer Shirts">
+        <div class="card-body">
+            <h3 class="card-title">Summer Shirts</h3>
+            <p class="card-text">Vibrant prints and breathable fabrics.</p>
+            <a href="{% url 'see_products' %}?q=Summer Shirt" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/winter.jpg' %}" class="card-img" alt="Winter">
+        <div class="card-body">
+            <h3 class="card-title">Winter</h3>
+            <p class="card-text">Cozy layers to keep you warm and stylish.</p>
+            <a href="{% url 'see_products' %}?q=Winter" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+</div>
+<div class="text-center mt-5">
+    <a href="{% url 'collections' %}" class="btn-primary">Back to Collections</a>
+</div>
+{% endif %}
+
+{% if category == 'footwear' %}
+<h2 class="text-center mb-4">Footwear Collection</h2>
+<div class="card-grid">
+    <div class="card">
+        <img src="{% static 'images/sneakers.jpg' %}" class="card-img" alt="Sneakers">
+        <div class="card-body">
+            <h3 class="card-title">Sneakers</h3>
+            <p class="card-text">Latest kicks and streetwear essentials.</p>
+            <a href="{% url 'see_products' %}?q=Sneaker" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/casual_shoes.jpg' %}" class="card-img" alt="Casual Shoes">
+        <div class="card-body">
+            <h3 class="card-title">Casual Shoes</h3>
+            <p class="card-text">Comfortable style for everyday wear.</p>
+            <a href="{% url 'see_products' %}?q=Casual" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/sports_shoes.jpg' %}" class="card-img" alt="Sports Shoes">
+        <div class="card-body">
+            <h3 class="card-title">Sports Shoes</h3>
+            <p class="card-text">High-performance gear for your active life.</p>
+            <a href="{% url 'see_products' %}?q=Sport" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+</div>
+<div class="text-center mt-5">
+    <a href="{% url 'collections' %}" class="btn-primary">Back to Collections</a>
+</div>
+{% endif %}
+
+{% if category == 'accessories' %}
+<h2 class="text-center mb-4">Accessories Collection</h2>
+<div class="card-grid">
+    <div class="card">
+        <img src="{% static 'images/omega_watch.jpg' %}" class="card-img" alt="Watches">
+        <div class="card-body">
+            <h3 class="card-title">Watches</h3>
+            <p class="card-text">Timeless pieces to complete your look.</p>
+            <a href="{% url 'see_products' %}?q=Watch" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="{% static 'images/cherry_bag.jpg' %}" class="card-img" alt="Bags">
+        <div class="card-body">
+            <h3 class="card-title">Bags</h3>
+            <p class="card-text">Stylish and functional carriers for your essentials.</p>
+            <a href="{% url 'see_products' %}?q=Bag" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="{% static 'images/sunglasses_featured.jpg' %}" class="card-img" alt="Sunglasses">
+        <div class="card-body">
+            <h3 class="card-title">Sunglasses</h3>
+            <p class="card-text">Protect your eyes with style.</p>
+            <a href="{% url 'see_products' %}?q=Sunglass" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+</div>
+<div class="text-center mt-5">
+    <a href="{% url 'collections' %}" class="btn-primary">Back to Collections</a>
+</div>
+{% endif %}
+{% endblock %}

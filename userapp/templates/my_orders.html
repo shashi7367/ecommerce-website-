@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Orders | Vesture{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">My Orders</h1>
+<div
+    style="max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--card-shadow);">
+    <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem;">
+        <h3 style="display: flex; justify-content: space-between;">
+            <span>Order #12345</span>
+            <span
+                style="color: var(--success); font-size: 0.9rem; background: #dcfce7; padding: 0.2rem 0.8rem; border-radius: 9999px;">Delivered</span>
+        </h3>
+        <p style="color: #64748b; margin-top: 0.5rem;">Placed on Jan 24, 2026</p>
+    </div>
+    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+        <div
+            style="width: 80px; height: 80px; background: #f1f5f9; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-box" style="font-size: 1.5rem; color: #94a3b8;"></i>
+        </div>
+        <div>
+            <h4>Premium T-Shirt</h4>
+            <p>Qty: 2</p>
+            <p style="font-weight: 600;">₹99.98</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

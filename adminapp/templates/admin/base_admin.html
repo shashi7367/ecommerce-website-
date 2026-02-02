@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shop Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Admin specific overrides */
+        body {
+            background-color: #f8fafc;
+        }
+
+        .admin-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .admin-nav .logo {
+            color: white;
+        }
+
+        .admin-nav .nav-links a {
+            color: #94a3b8;
+        }
+
+        .admin-nav .nav-links a:hover {
+            color: white;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            height: calc(100vh - 70px);
+            position: fixed;
+            top: 70px;
+            left: 0;
+            padding: 2rem;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .admin-menu-item {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .admin-menu-item:hover,
+        .admin-menu-item.active {
+            background: #eff6ff;
+            color: var(--accent);
+        }
+
+        .admin-menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <a href="{% url 'view_all_users' %}" class="logo">LUXE<span>ADMIN</span></a>
+            <div class="nav-icons">
+                <span style="margin-right: 1rem; color: #94a3b8;">Welcome, Admin</span>
+                <a href="{% url 'admin_logout' %}" class="btn-primary"
+                    style="background: rgba(255,255,255,0.1);">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar">
+        <a href="{% url 'view_all_users' %}"
+            class="admin-menu-item {% if request.resolver_match.url_name == 'view_all_users' %}active{% endif %}">
+            <i class="fas fa-users"></i> Users
+        </a>
+        <a href="{% url 'add_product' %}"
+            class="admin-menu-item {% if request.resolver_match.url_name == 'add_product' %}active{% endif %}">
+            <i class="fas fa-plus-circle"></i> Add Product
+        </a>
+        <a href="{% url 'view_orders' %}"
+            class="admin-menu-item {% if request.resolver_match.url_name == 'view_orders' %}active{% endif %}">
+            <i class="fas fa-shopping-bag"></i> Orders
+        </a>
+        <a href="{% url 'sale_report' %}"
+            class="admin-menu-item {% if request.resolver_match.url_name == 'sale_report' %}active{% endif %}">
+            <i class="fas fa-chart-line"></i> Sale Report
+        </a>
+    </div>
+
+    <div class="main-content header-offset">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+
+</html>

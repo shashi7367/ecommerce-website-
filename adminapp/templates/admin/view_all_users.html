@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users | Admin</title>
+    <link rel="stylesheet" href="../../../static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Admin specific overrides */
+        body {
+            background-color: #f8fafc;
+        }
+
+        .admin-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .admin-nav .logo {
+            color: white;
+        }
+
+        .admin-nav .nav-links a {
+            color: #94a3b8;
+        }
+
+        .admin-nav .nav-links a:hover {
+            color: white;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            height: calc(100vh - 70px);
+            position: fixed;
+            top: 70px;
+            left: 0;
+            padding: 2rem;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .admin-menu-item {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .admin-menu-item:hover,
+        .admin-menu-item.active {
+            background: #eff6ff;
+            color: var(--accent);
+        }
+
+        .admin-menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <a href="view_all_users.html" class="logo">LUXE<span>ADMIN</span></a>
+            <div class="nav-icons">
+                <span style="margin-right: 1rem; color: #94a3b8;">Welcome, Admin</span>
+                <a href="logout.html" class="btn-primary" style="background: rgba(255,255,255,0.1);">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar">
+        <a href="view_all_users.html" class="admin-menu-item active">
+            <i class="fas fa-users"></i> Users
+        </a>
+        <a href="add_product.html" class="admin-menu-item">
+            <i class="fas fa-plus-circle"></i> Add Product
+        </a>
+        <a href="view_orders.html" class="admin-menu-item">
+            <i class="fas fa-shopping-bag"></i> Orders
+        </a>
+        <a href="sale_report.html" class="admin-menu-item">
+            <i class="fas fa-chart-line"></i> Sale Report
+        </a>
+    </div>
+
+    <div class="main-content header-offset">
+        <h1 class="mb-4">All Users</h1>
+        <div class="stat-card" style="margin-bottom: 2rem;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid #e2e8f0; color: #64748b;">
+                        <th style="padding: 1rem;">ID</th>
+                        <th style="padding: 1rem;">Name</th>
+                        <th style="padding: 1rem;">Email</th>
+                        <th style="padding: 1rem;">Joined</th>
+                        <th style="padding: 1rem;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem; color: #64748b;">#1023</td>
+                        <td style="padding: 1rem; font-weight: 500;">User 1 Name</td>
+                        <td style="padding: 1rem; color: #64748b;">user1@example.com</td>
+                        <td style="padding: 1rem; color: #64748b;">Jan 1, 2026</td>
+                        <td style="padding: 1rem;">
+                            <button
+                                style="border: none; background: #fee2e2; color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem; color: #64748b;">#2023</td>
+                        <td style="padding: 1rem; font-weight: 500;">User 2 Name</td>
+                        <td style="padding: 1rem; color: #64748b;">user2@example.com</td>
+                        <td style="padding: 1rem; color: #64748b;">Jan 2, 2026</td>
+                        <td style="padding: 1rem;">
+                            <button
+                                style="border: none; background: #fee2e2; color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem; color: #64748b;">#3023</td>
+                        <td style="padding: 1rem; font-weight: 500;">User 3 Name</td>
+                        <td style="padding: 1rem; color: #64748b;">user3@example.com</td>
+                        <td style="padding: 1rem; color: #64748b;">Jan 3, 2026</td>
+                        <td style="padding: 1rem;">
+                            <button
+                                style="border: none; background: #fee2e2; color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 1rem; color: #64748b;">#4023</td>
+                        <td style="padding: 1rem; font-weight: 500;">User 4 Name</td>
+                        <td style="padding: 1rem; color: #64748b;">user4@example.com</td>
+                        <td style="padding: 1rem; color: #64748b;">Jan 4, 2026</td>
+                        <td style="padding: 1rem;">
+                            <button
+                                style="border: none; background: #fee2e2; color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>

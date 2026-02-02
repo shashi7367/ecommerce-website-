@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome to Vesture | Premium Fashion & Accessories{% endblock %}
+
+{% block content %}
+<!-- Page-Specific Styles -->
+<style>
+    :root {
+        --lux-gold: #c5a059;
+        --lux-dark: #0f172a;
+        --lux-glass: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Hero Section */
+    .hero-landing {
+        position: relative;
+        height: 80vh;
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url("{% static 'images/summer_collection.jpg' %}") center/cover no-repeat;
+        border-radius: 30px;
+        overflow: hidden;
+        margin-bottom: 5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-landing::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(15, 23, 42, 0.8), transparent);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 800px;
+        padding: 5rem;
+        color: white;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        color: var(--lux-gold);
+        margin-bottom: 1rem;
+        display: block;
+        font-weight: 600;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 1s ease-out;
+        letter-spacing: -2px;
+    }
+
+    .hero-desc {
+        font-size: 1.25rem;
+        color: #cbd5e1;
+        margin-bottom: 2.5rem;
+        max-width: 500px;
+        line-height: 1.6;
+        animation: fadeInUp 1.2s ease-out;
+    }
+
+    /* Features Grid */
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 6rem;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: 24px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid #f1f5f9;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        border-color: var(--accent);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Highlight Section */
+    .highlight-strip {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+        margin-bottom: 8rem;
+        background: white;
+        padding: 4rem;
+        border-radius: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    }
+
+    .highlight-img {
+        flex: 1;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 24px;
+    }
+
+    .highlight-text {
+        flex: 1;
+    }
+
+    /* Product Pulse */
+    .pulse-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 8rem;
+    }
+
+    .pulse-item {
+        position: relative;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .pulse-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .pulse-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    .pulse-item:hover .pulse-overlay {
+        opacity: 1;
+    }
+
+    .pulse-item:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .featured-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .highlight-strip {
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .pulse-container {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+        }
+    }
+</style>
+
+<div class="landing-wrapper">
+    <!-- Hero Header -->
+    <header class="hero-landing">
+        <div class="hero-content">
+            <span class="hero-tagline">2026 Collection</span>
+            <h1 class="hero-title">Experience <br>Pure Elegance</h1>
+            <p class="hero-desc">Discover a world where craftsmanship meets modern design. Our latest premium collection
+                is here to redefine your lifestyle.</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="{% url 'see_products' %}" class="btn-primary"
+                    style="padding: 1.25rem 3rem; font-size: 1.1rem; border-radius: 16px;">Shop Now</a>
+                <a href="{% url 'collections' %}" class="btn-primary"
+                    style="background: var(--lux-glass); backdrop-filter: blur(10px); padding: 1.25rem 3rem; font-size: 1.1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2);">Collections</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Value Propositions -->
+    <section class="featured-grid">
+        <div class="feature-card">
+            <i class="fas fa-shipping-fast feature-icon"></i>
+            <h3>Express Delivery</h3>
+            <p class="text-muted">Complimentary shipping on all premium orders worldwide.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt feature-icon"></i>
+            <h3>Certified Quality</h3>
+            <p class="text-muted">Every item is hand-inspected for perfection by our artisans.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-sync feature-icon"></i>
+            <h3>Easy Returns</h3>
+            <p class="text-muted">A seamless 30-day return policy for ultimate peace of mind.</p>
+        </div>
+    </section>
+
+    <!-- Visual Storytelling -->
+    <section class="highlight-strip">
+        <img src="{% static 'images/omega_watch.jpg' %}" alt="Luxury Watches" class="highlight-img">
+        <div class="highlight-text">
+            <span
+                style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Exclusive
+                Series</span>
+            <h2 style="font-size: 3rem; margin: 1rem 0; line-height: 1.1;">Timeless Precision, <br>Styled for You</h2>
+            <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">Our luxury watch collection blends
+                Swiss precision with avant-garde aesthetics. Every tick is a testament to our commitment to excellence.
+            </p>
+            <a href="{% url 'see_products' %}?q=Watch" class="btn-primary"
+                style="padding: 1rem 2.5rem; border-radius: 12px;">Explore Watches</a>
+        </div>
+    </section>
+
+    <!-- Trending Pulse Grid -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Trending Now</h2>
+        <p class="text-muted">Hand-picked styles that are making waves this season.</p>
+    </div>
+
+    <section class="pulse-container">
+        <div class="pulse-item">
+            <img src="{% static 'images/cherry_bag.jpg' %}" alt="Leather Bags">
+            <div class="pulse-overlay">
+                <h3>Premium Bags</h3>
+                <p>Sophisticated leather craft</p>
+                <a href="{% url 'see_products' %}?q=Bag" class="btn-primary"
+                    style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1.5rem;">View</a>
+            </div>
+        </div>
+        <div class="pulse-item">
+            <img src="{% static 'images/sunglasses_featured.jpg' %}" alt="Sunglasses">
+            <div class="pulse-overlay">
+                <h3>Designer Frames</h3>
+                <p>Iconic summer looks</p>
+                <a href="{% url 'see_products' %}?q=Sunglass" class="btn-primary"
+                    style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1.5rem;">View</a>
+            </div>
+        </div>
+        <div class="pulse-item">
+            <img src="{% static 'images/footwear.jpg' %}" alt="Footwear">
+            <div class="pulse-overlay">
+                <h3>Luxury Footwear</h3>
+                <p>Step into fashion</p>
+                <a href="{% url 'collections' %}?category=footwear" class="btn-primary"
+                    style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1.5rem;">View</a>
+            </div>
+        </div>
+        <div class="pulse-item">
+            <img src="{% static 'images/winter.jpg' %}" alt="Winter Collection">
+            <div class="pulse-overlay">
+                <h3>Winter Luxe</h3>
+                <p>Warmth meet style</p>
+                <a href="{% url 'see_products' %}?q=Winter" class="btn-primary"
+                    style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1.5rem;">View</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Width CTA -->
+    <section
+        style="background: var(--primary); padding: 6rem; border-radius: 40px; text-align: center; color: white; margin-bottom: 8rem;">
+        <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: -1px;">Join the Vesture Circle</h2>
+        <p style="font-size: 1.2rem; color: #94a3b8; max-width: 600px; margin: 0 auto 3rem;">Be the first to know about
+            new collection drops, exclusive invites, and seasonal offers.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; max-width: 500px; margin: 0 auto;">
+            <input type="email" placeholder="Your email address"
+                style="flex: 1; padding: 1.25rem 2rem; border-radius: 16px; border: none; background: rgba(255,255,255,0.05); color: white; outline: none; border: 1px solid rgba(255,255,255,0.1);">
+            <button class="btn-primary" style="padding: 1.25rem 3rem; border-radius: 16px;">Subscribe</button>
+        </div>
+    </section>
+</div>
+
+{% if messages %}
+<div class="messages" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; max-width: 400px;">
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}"
+        style="box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 1rem;">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

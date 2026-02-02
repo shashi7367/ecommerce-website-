@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Vesture{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">Get in Touch</h1>
+<div class="form-container">
+    <form>
+        <div class="form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-control" rows="5" placeholder="How can we help you?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-block">Send Message</button>
+    </form>
+</div>
+{% endblock %}

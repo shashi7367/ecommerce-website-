@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Vesture{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <h1 class="mb-4">About Vesture</h1>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: #475569; margin-bottom: 2rem;">
+        Welcome to Vesture, your number one source for all things fashion. We're dedicated to giving you the
+        very best of clothing and accessories, with a focus on quality, customer service, and uniqueness.
+    </p>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: #475569; margin-bottom: 2rem;">
+        Founded in 2026, Vesture has come a long way from its beginnings. When we first started out, our
+        passion for eco-friendly fashion drove us to do intense research so that Vesture can offer you the
+        world's most advanced sustainable fashion. We now serve customers all over the world and are thrilled
+        that we're able to turn our passion into our own website.
+    </p>
+    <div style="margin-top: 3rem;">
+        <h2 class="mb-4">Our Mission</h2>
+        <div class="card-grid">
+            <div class="card" style="padding: 2rem;">
+                <i class="fas fa-leaf" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+                <h3>Sustainable</h3>
+                <p class="card-text">We care about our planet.</p>
+            </div>
+            <div class="card" style="padding: 2rem;">
+                <i class="fas fa-gem" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h3>Quality</h3>
+                <p class="card-text">Only the best materials.</p>
+            </div>
+            <div class="card" style="padding: 2rem;">
+                <i class="fas fa-users" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3>Community</h3>
+                <p class="card-text">Fashion for everyone.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
