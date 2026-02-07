@@ -34,6 +34,31 @@
 </div>
 {% endif %}
 
+{% if products %}
+<h2 class="text-center mb-4">{{ category_name }} Collection</h2>
+<div class="card-grid">
+    {% for product in products %}
+    <div class="card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="card-img" alt="{{ product.name }}">
+        {% else %}
+        <img src="{% static 'images/shorts.jpg' %}" class="card-img" alt="{{ product.name }}">
+        {% endif %}
+        <div class="card-body">
+            <h3 class="card-title">{{ product.name }}</h3>
+            <p class="card-text">{{ product.description|truncatechars:80 }}</p>
+            <a href="{% url 'see_products' %}?q={{ product.name }}" class="btn-primary btn-block">Explore</a>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No products found in this category.</p>
+    {% endfor %}
+</div>
+<div class="text-center mt-5">
+    <a href="{% url 'collections' %}" class="btn-primary">Back to Collections</a>
+</div>
+{% endif %}
+
 {% if category == 'summer' %}
 <h2 class="text-center mb-4">Summer Collection</h2>
 <div class="card-grid">

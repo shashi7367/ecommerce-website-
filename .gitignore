@@ -1,6 +1,21 @@
-venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+local_settings.py
 db.sqlite3
-.DS_Store
 media/
+
+# Virtual Env
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

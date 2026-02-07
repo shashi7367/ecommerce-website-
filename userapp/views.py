@@ -1,7 +1,15 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import Http404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.conf import settings
+import logging
+import random
+import secrets
+from django.utils import timezone
+from datetime import timedelta
+from shop.settings import EMAIL_HOST_USER
 from .models import Product, Category, Cart, CartItem
 import uuid
 
@@ -23,10 +31,18 @@ def collections(request):
     """
     category_slug = request.GET.get('category')
     if category_slug:
-        # Retrieve category object or 404 if not found
-        category = get_object_or_404(Category, slug=category_slug)
-        products = Product.objects.filter(category=category)
-        return render(request, 'collections.html', {'category': category_slug, 'products': products, 'category_name': category.name})
+        # Try to match slug case-insensitively, then fall back to name (case-insensitive)
+        category = Category.objects.filter(slug__iexact=category_slug).first()
+        if not category:
+            category = Category.objects.filter(name__iexact=category_slug).first()
+        if not category:
+            # No matching category: fall back to searching products whose category name contains the query
+            products = Product.objects.filter(category__name__icontains=category_slug)
+            category_name = category_slug
+        else:
+            products = Product.objects.filter(category=category)
+            category_name = category.name
+        return render(request, 'collections.html', {'category': category_slug, 'products': products, 'category_name': category_name})
     else:
         # Fetch all categories to display
         categories = Category.objects.all()
@@ -85,6 +101,11 @@ def register(request):
 
         user = User.objects.create_user(username=username, email=email, password=password)
         user.first_name = fullname
+        email_subject = 'Welcome to VESTURE 🎉'
+        email_body = f"Hi {fullname},\n\nWelcome to VESTURE!\n\nWe’re delighted to have you with us. Your journey into style, quality, and confidence starts here.\nAt VESTURE, we bring you the latest trends, premium collections, and a seamless shopping experience.\n\nExplore. Express. Elevate your style.\n\nIf you ever need help, our team is just a message away.\n\nWarm regards,\nVESTURE Team"
+        user.email_user(email_subject, email_body, from_email=EMAIL_HOST_USER)
+        
+
         user.save()
 
         messages.success(request, "Registration successful! Please login.")
@@ -119,6 +140,75 @@ def login_view(request):
             messages.error(request, "Invalid username or password.")
 
     return render(request, 'login.html')
+
+def request_otp(request):
+    """Request an OTP to be sent to the user's email.
+    Stores the OTP and expiry in the session under 'otp_info'.
+    """
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        if not email:
+            messages.error(request, "Please provide an email address.")
+            return render(request, 'otp_request.html')
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            messages.error(request, "No account found with that email address.")
+            return render(request, 'otp_request.html')
+
+        # Generate a 6-digit OTP and store it with expiry (10 minutes)
+        otp = f"{secrets.randbelow(10**6):06d}"
+        expiry = (timezone.now() + timedelta(minutes=10)).timestamp()
+        request.session['otp_info'] = {'email': email, 'otp': otp, 'expires': expiry}
+
+        # Send OTP to user's email
+        subject = 'Your Vesture OTP'
+        message = f"Your One-Time Password (OTP) is {otp}. It will expire in 10 minutes."
+        user.email_user(subject, message, from_email=EMAIL_HOST_USER)
+
+        # DEV: Log OTP to debug logger when DEBUG=True (no on-screen exposure)
+        if settings.DEBUG:
+            logger = logging.getLogger(__name__)
+            logger.debug(f"[DEV] OTP for {email}: {otp}")
+
+        messages.success(request, "OTP sent to your email address.")
+        return redirect('login_otp_verify')
+
+    return render(request, 'otp_request.html')
+
+def verify_otp(request):
+    """Verify the OTP entered by the user and log them in if it matches."""
+    otp_info = request.session.get('otp_info')
+    if not otp_info:
+        messages.error(request, "No OTP request found. Please request an OTP first.")
+        return redirect('login_otp_request')
+
+    if request.method == 'POST':
+        entered = request.POST.get('otp')
+        now_ts = timezone.now().timestamp()
+        if now_ts > otp_info.get('expires', 0):
+            # expired
+            request.session.pop('otp_info', None)
+            messages.error(request, "OTP has expired. Please request a new one.")
+            return redirect('login_otp_request')
+
+        if entered == otp_info.get('otp'):
+            # successful verification
+            try:
+                user = User.objects.get(email=otp_info.get('email'))
+            except User.DoesNotExist:
+                messages.error(request, "No associated account found.")
+                return redirect('login_otp_request')
+
+            # Log in the user
+            login(request, user)
+            request.session.pop('otp_info', None)
+            messages.success(request, f"Welcome back, {user.username}!")
+            return redirect('home')
+        else:
+            messages.error(request, "Invalid OTP. Please try again.")
+
+    return render(request, 'otp_verify.html')
 
 def logout_view(request):
     """
@@ -268,3 +358,7 @@ def update_cart(request, item_id):
             cart_item.delete()
             
     return redirect('cart_view')
+
+
+
+

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Verify OTP | Vesture{% endblock %}
+
+{% block content %}
+<div style="min-height: 70vh; display:flex; align-items:center; justify-content:center;">
+    <div style="max-width:480px; width:100%; padding:2.5rem; background:rgba(255,255,255,0.95); border-radius:16px;">
+        <h2>Enter OTP</h2>
+        <p style="color:var(--secondary);">Type the 6-digit code we sent to your email.</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login_otp_verify' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="otp">OTP</label>
+                <input type="text" name="otp" id="otp" class="form-control" placeholder="123456" required maxlength="6">
+            </div>
+            <button type="submit" class="btn-primary btn-block">Verify & Sign In</button>
+        </form>
+
+        <div style="margin-top:1rem; text-align:center;">
+            <a href="{% url 'login_otp_request' %}" style="color:var(--accent);">Resend OTP</a> · <a href="{% url 'login' %}" style="color:var(--accent);">Use password instead</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
